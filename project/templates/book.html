@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    book
+{% endblock %}
+
+{% block main %}
+
+    
+    <label class="form-control mx-auto w-auto"><h1>Confirmation</h1></label>
+    <p>
+    {% if state == "edit" %}
+    <form action="/del_my_trip" method="post">
+        <button class="del" name="trip_id" value='{{ row_trips[0].id }}' type="submit">Delete this Trip</button>
+    </form>
+    {% endif %}
+    </p>
+    <form action="/booked" method="POST">
+    Place: {{ row_trips[0].place }}<p></p>
+    Time: {{ macro.time(row_trips[0].time) }}<p></p>
+    Return: {{ macro.time(row_trips[0].time_back) }}<p></p>
+    Price: {{ row_trips[0].price }}<p></p>
+    Details: {{ row_trips[0].details }}<p></p> 
+    Username: <input type="text" name="name" value='{{row_users[0].name}}' required>
+    Phone: <input type="tel" name="number" pattern="^(009665|9665|\+9665|05|5)[0-9]{8}$" value='{{row_users[0].number}}' required>
+    Location: <input type="text" name="location" value='{{row_users[0].location}}' required>
+    Emergency: <input type="text" name="emergency" value='{{row_users[0].emergency}}' required>
+    Seats: <input type="number" name="seats" id="seats" max="10" min="1" value="{{seats}}" required>
+    <p id='mess'></p>
+    {% if logedin == "supervisor" %}
+    &emsp;As Admin Trip<input type="checkbox" name="check" value="True"/><p></p>
+    {% endif %}
+    <button type="submit" name="trip_id" value="{{row_trips[0].id}}">Confirm</button>
+    </form>
+    
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    register
+{% endblock %}
+
+{% block main %}
+
+    <h2>Register</h2>
+    <form action="/register" method="POST" autocomplete="off">
+        Username: <input type="text" name="name" placeholder="Name" required>
+        Email: <input type="email" name="email" pattern="[a-zA-Z0-9!#$%&'*+/=?^_`{|}~.-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*" placeholder="Email" required>
+        Password: <input type="password" name="password" id="pass" onkeyup='check();' placeholder="Password" required>
+        Password: <input type="password" name="confirmation" id="con" onkeyup='check();' placeholder="Password (again)" required>
+        Phone: <input type="tel" name="number" pattern="^(009665|9665|\+9665|05|5)[0-9]{8}$" placeholder="05XXXXXXXX" required>
+        Location: <input type="text" name="location" placeholder="Location" required>
+        Nationality: <input type="text" name="nationality" placeholder="Nationality" required>
+        Identity: <input type="text" name="identity" placeholder="Identity" required>
+        Emergency: <input type="text" name="emergency" placeholder="Emergency" required>
+        <p id='mess'></p>
+        <button type="submit" id="sub">Register</button>
+    </form>
+
+{% endblock %}

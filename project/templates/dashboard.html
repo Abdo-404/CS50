@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    dashboard
+{% endblock %}
+
+{% block main %}
+<label class="form-control mx-auto w-auto"><h1>All Trip</h1></label>
+    <p></p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Bus Number</th>
+                <th>Color</th>
+                <th>Time</th>
+                <th>Return</th>
+                <th>Price</th>
+                <th>Capacity</th>
+                <th>Place</th>
+                <th>Details</th>
+                <th>Reserve</th>
+                <th>User</th>
+                <th>Edit</th>
+            </tr>
+        </thead>
+        <tbody>{% for trip in row_trips %}
+            <tr>
+                <td>{{ trip.num_bus }}</td>
+                <td>{{ trip.color }}</td>
+                <td>{{ macro.time(trip.time) }}</td>
+                <td>{{ macro.time(trip.time_back) }}</td>
+                <td>{{ trip.price }}</td>
+                <td>{{ trip.capacity }}</td>
+                <td>{{ trip.place }}</td>
+                <td>{{ trip.details }}</td>
+                <td>{{ trip.reserve }}</td>
+                <td><form action="/users" method="post">
+                    <button name="trip_id" value="{{ trip.id }}" type="submit">View</button>
+                </form></td>
+                <td><form action="/edit_trip" method="post">
+                    <button name="trip_id" value="{{ trip.id }}" type="submit">Edit</button>
+                </form></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <label class="form-control mx-auto w-auto"><h1>All Users</h1></label>
+    <p></p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Number</th>
+                <th>Location</th>
+                <th>Nationality</th>
+                <th>Identity</th>
+                <th>Emergency</th>
+                <th>Trip</th>
+                <th>Admen</th>
+            </tr>
+        </thead>
+        <tbody>{% for user in row_users %}
+            <tr>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.number }}</td>
+                <td>{{ user.location }}</td>
+                <td>{{ user.nationality }}</td>
+                <td>{{ user.identity }}</td>
+                <td>{{ user.emergency }}</td>
+                <td><form action="/trips" method="post">
+                    <button name="user_id" value="{{ user.id }}" type="submit">View</button>
+                </form></td>
+                <td><form action="/supervisor" method="post">
+                    <button name="user_id" value="{{ user.id }}" type="submit">
+                        {% if user.supervisor %}
+                        Remove
+                        {% else %}
+                        Add Admen
+                        {% endif %}
+                    </button>
+                    <input type="hidden" name="supervisor" value="{{ user.supervisor }}">
+                </form></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    
+{% endblock %}

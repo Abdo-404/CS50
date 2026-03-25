@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    user
+{% endblock %}
+
+{% block main %}
+    <label class="form-control mx-auto w-auto"><h1>Users of trip</h1></label>
+    <p></p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Number</th>
+                <th>Location</th>
+                <th>Nationality</th>
+                <th>Identity</th>
+                <th>Emergency</th>
+                <th>Cancel</th>
+            </tr>
+        </thead>
+        <tbody>{% for user in row_users %}
+            <tr>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.number }}</td>
+                <td>{{ user.location }}</td>
+                <td>{{ user.nationality }}</td>
+                <td>{{ user.identity }}</td>
+                <td>{{ user.emergency }}</td>
+                <td><form action="/delete" method="post">
+                    <input type="hidden" name="trip_id" value="{{ trip_id }}">
+                    <button class="del" name="user_id" value="{{ user.id }}" type="submit">Delete</button>
+                </form></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    
+{% endblock %}

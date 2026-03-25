@@ -1,0 +1,34 @@
+the 10 HTML tags list
+html
+head
+meta
+link
+title
+body
+h1
+h2
+h3
+h4
+h5
+div
+a
+button
+ul
+li
+script
+
+the 5 CSS properties list
+font-family
+margin
+background-color
+color
+text-align
+margin-left
+font-size
+height
+
+I used JavaScript
+to create a pop up message when pressing a button
+
+I used Bootstrap
+to enhance the ui and add a smooth effect

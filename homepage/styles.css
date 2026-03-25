@@ -1,0 +1,27 @@
+body
+{
+    font-family: Arial, sans-serif;
+    margin: 32px;
+    background-color: rgb(197, 185, 185); 
+}
+h1, h3, h5
+{
+    color: #302ec2;
+    text-align: center;
+}
+ul, ol
+{
+    margin-left: 20px;
+}
+p
+{
+    font-size: 20px;
+}
+.space
+{
+   height: 20px;
+}
+#home
+{
+    background-color: rgb(109, 226, 100);
+}

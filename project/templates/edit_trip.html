@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    edit trip
+{% endblock %}
+
+{% block main %}
+
+    <h2>Edit Trip</h2>
+    <form action="/edited_trip" method="POST" autocomplete="off">
+        Destination: <input type="text" name="place" value='{{rows_trips[0].place}}' required>
+        Time: <input type="datetime-local" name="time" value='{{rows_trips[0].time}}' required>
+        Time Back: <input type="datetime-local" name="time_back" value='{{rows_trips[0].time_back}}' required>
+        Supervisor: <select name="sup_id">
+            <option value='{{sup_id}}' selected>{{sup_name}}</option>
+                {% for row in rows_users %}
+                    <option value='{{row.id}}'>{{row.name}}</option>
+                {% endfor %}
+            </select>
+        Bus Number: <input type="text" name="num_bus" value='{{rows_trips[0].num_bus}}'>
+        Bus Color: <input type="text" name="color" value='{{rows_trips[0].color}}'>
+        Price: <input type="number" name="price" value='{{rows_trips[0].price}}' required>
+        Capacity: <input type="number" max="100" min="1" name="capacity" value='{{rows_trips[0].capacity}}' required>
+        Details: <textarea name="details" required>{{rows_trips[0].details}}</textarea>
+        <button name="id" value="{{ rows_trips[0].id }}" type="submit">Edit</button>
+    </form>
+    <p></p>
+    <form action="/delete_trip" method="post">
+        <button class="del" name="trip_id" value="{{ rows_trips[0].id }}" type="submit">Delete this Trip</button>
+    </form>
+
+{% endblock %}

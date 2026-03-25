@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    home
+{% endblock %}
+
+{% block main %}
+
+    <h2>Welcome,</h2>
+    <label class="form-control mx-auto w-auto"><h1>Trips</h1></label>
+    <p></p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Place</th>
+                <th>Time</th>
+                <th>Return</th>
+                <th>Details</th>
+                <th>Rest</th>
+                <th>Price</th>
+                <th>Book</th>
+            </tr>
+        </thead>
+        <tbody>{% for trip in row_trips %}
+            <tr>
+                <td>{{ trip.place }}</td>
+                <td>{{ macro.time(trip.time) }}</td>
+                <td>{{ macro.time(trip.time_back) }}</td>
+                <td>{{ trip.details }}</td>
+                <td>{{ trip.capacity - trip.reserve }}</td>
+                <td>{{ trip.price }}</td>
+                <td><form action="/book" method="post">
+                    <button name="trip_id" value="{{ trip.id }}" type="submit">Book</button>
+                </form></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

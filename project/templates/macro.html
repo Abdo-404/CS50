@@ -1,0 +1,6 @@
+{% macro time(dt) %}
+    {# Convert string to datetime object using Python's datetime #}
+    {{ dt[0:4] }}/{{ dt[5:7] }}/{{ dt[8:10] }} 
+    {{ dt[11:13]|int > 12 and (dt[11:13]|int - 12) or dt[11:13] }}:{{ dt[14:16] }} 
+    {{ "PM" if dt[11:13]|int >= 12 else "AM" }}
+{% endmacro %}

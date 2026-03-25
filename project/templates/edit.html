@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    edit
+{% endblock %}
+
+{% block main %}
+
+    <h2>Edit Register</h2>
+    <form action="/edit" method="POST" autocomplete="off">
+        Username: <input type="text" name="name" value='{{rows[0].name}}' required>
+        Email: <input type="email" name="email" pattern="[a-zA-Z0-9!#$%&'*+/=?^_`{|}~.-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*" value='{{rows[0].email}}' required>
+        Password: <input type="password" name="password" id="pass" placeholder="Password" required>
+        Password: <input type="password" name="confirmation" id="con" onkeyup='check();' placeholder="Password (again)" required>
+        Phone: <input type="tel" name="number" pattern="^(009665|9665|\+9665|05|5)[0-9]{8}$" value='{{rows[0].number}}' required>
+        Location: <input type="text" name="location" value='{{rows[0].location}}' required>
+        Nationality: <input type="text" name="nationality" value='{{rows[0].nationality}}' required>
+        Identity: <input type="text" name="identity" value='{{rows[0].identity}}' required>
+        Emergency: <input type="text" name="emergency" value='{{rows[0].emergency}}' required>
+        <p id='mess'></p>
+        <button type="submit" id="sub">Register</button>
+    </form>
+
+{% endblock %}

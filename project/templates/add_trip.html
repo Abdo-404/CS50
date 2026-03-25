@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    add trip
+{% endblock %}
+
+{% block main %}
+
+    <h2>Add Trip</h2>
+    <form action="/add_trip" method="POST" autocomplete="off">
+        Destination: <input type="text" name="place" placeholder="Destination" required>
+        Time: <input type="datetime-local" name="time" required>
+        Time Back: <input type="datetime-local" name="time_back" required>
+        Supervisor: <select name="sup_id">
+            <option disabled selected>Supervisor</option>
+                {% for row in rows %}
+                    <option value='{{row.id}}'>{{row.name}}</option>
+                {% endfor %}
+            </select>
+        Bus Number: <input type="text" name="num_bus" placeholder="Bus Number">
+        Bus Color: <input type="text" name="color" placeholder="Bus Color">
+        Price: <input type="number" name="price" placeholder="Price" required>
+        Capacity: <input type="number" max="100" min="1" name="capacity" value="50" required>
+        Details: <textarea name="details" placeholder="Details" required></textarea>
+        <button type="submit">Submit</button>
+    </form>
+
+{% endblock %}

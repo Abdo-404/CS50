@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            function Correct(ID)
+            {
+                document.getElementById('ans').textContent = 'Correct!';
+                ID.style.backgroundColor = 'green';
+            }
+            function Incorrect(ID)
+            {
+                document.getElementById('ans').textContent = 'Incorrect';
+                ID.style.backgroundColor = 'red';
+            }
+            function Check()
+            {
+                if (input.value === 'Cairo') {
+                    document.getElementById('input').style.backgroundColor = 'green';
+                    document.getElementById('check').textContent = 'Correct!';
+                }
+                else {
+                    document.getElementById('input').style.backgroundColor = 'red';
+                    document.getElementById('check').textContent = 'Incorrect';
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <h3>Which of these is the best way to learn something new?</h3>
+                <button onclick="Incorrect(this)">Give up if it's hard</button>
+                <button onclick="Correct(this)">Ask questions and try again</button>
+                <button onclick="Incorrect(this)">Never make mistakes</button>
+                <button onclick="Incorrect(this)">Only watch others</button>
+                <p id="ans"></p>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <h3>what's the capital of Egypt</h3>
+                <input type="text" id="input"></input>
+                <button onclick="Check()">Check</button>
+                <p id="check"></p>
+            </div>
+        </div>
+    </body>
+</html>

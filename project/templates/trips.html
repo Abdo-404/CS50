@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    trips
+{% endblock %}
+
+{% block main %}
+<label class="form-control mx-auto w-auto"><h1>Trip of user</h1></label>
+    <p></p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Bus Number</th>
+                <th>Color</th>
+                <th>Time</th>
+                <th>Return</th>
+                <th>Price</th>
+                <th>Capacity</th>
+                <th>Place</th>
+                <th>Details</th>
+                <th>Cancel</th>
+            </tr>
+        </thead>
+        <tbody>{% for trip in row_trips %}
+            <tr>
+                <td>{{ trip.num_bus }}</td>
+                <td>{{ trip.color }}</td>
+                <td>{{ macro.time(trip.time) }}</td>
+                <td>{{ macro.time(trip.time_back) }}</td>
+                <td>{{ trip.price }}</td>
+                <td>{{ trip.capacity }}</td>
+                <td>{{ trip.place }}</td>
+                <td>{{ trip.details }}</td>
+                <td><form action="/delete" method="post">
+                    <input type="hidden" name="user_id" value="{{ user_id }}">
+                    <button class="del" name="trip_id" value="{{ trip.id }}" type="submit">Delete</button>
+                </form></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    
+{% endblock %}
