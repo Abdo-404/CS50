@@ -1,65 +1,98 @@
+#include <cs50.h>
 #include <stdio.h>
 #include <string.h>
-#include <cs50.h>
 
+// Max number of candidates
+#define MAX 9
+
+// Candidates have name and vote count
 typedef struct
 {
-    char name[100];
+    string name;
     int votes;
-}candidate;
+} candidate;
 
-void vote(int num_p,candidate c[]);
-void print_winner(int num_p,candidate c[]);
+// Array of candidates
+candidate candidates[MAX];
 
-int main(int argc, char *argv[])
+// Number of candidates
+int candidate_count;
+
+// Function prototypes
+bool vote(string name);
+void print_winner(void);
+
+int main(int argc, string argv[])
 {
-    if (argc < 2||argc > 10)
+    // Check for invalid usage
+    if (argc < 2)
     {
+        printf("Usage: plurality [candidate ...]\n");
         return 1;
     }
-    int num_p = argc - 1;
-    candidate c[9];
 
-    for (int i = 0; i < num_p; i++){
-        strcpy(c[i].name,argv[i+1]);
-        c[i].votes=0;
+    // Populate array of candidates
+    candidate_count = argc - 1;
+    if (candidate_count > MAX)
+    {
+        printf("Maximum number of candidates is %i\n", MAX);
+        return 2;
     }
-    
-    vote(num_p,c);
-    print_winner(num_p,c);
-    return 0;
-}
+    for (int i = 0; i < candidate_count; i++)
+    {
+        candidates[i].name = argv[i + 1];
+        candidates[i].votes = 0;
+    }
 
-void vote(int num_p,candidate c[])
-{
-    int Num_vot=get_int("Number of votes: ");    
+    int voter_count = get_int("Number of voters: ");
 
-    
-    for(int i = 0; i < Num_vot; i++){
-        string voted=get_string("Vote: ");
-        for(int j = 0; j < num_p; j++){
-            if(!strcmp(c[j].name,voted)){
-                c[j].votes++;
-            }
+    // Loop over all voters
+    for (int i = 0; i < voter_count; i++)
+    {
+        string name = get_string("Vote: ");
+
+        // Check for invalid vote
+        if (!vote(name))
+        {
+            printf("Invalid vote.\n");
         }
     }
+
+    // Display winner of election
+    print_winner();
 }
 
-void print_winner(int num_p,candidate c[])
+// Update vote totals given a new vote
+bool vote(string name)
+{
+    for (int j = 0; j < candidate_count; j++)
+    {
+        if (!strcmp(name, candidates[j].name))
+        {
+            candidates[j].votes++;
+            return true;
+        }
+    }
+    return false;
+}
+
+// Print the winner (or winners) of the election
+void print_winner(void)
 {
     int a = 0;
-    for (int i = 0; i < num_p; i++)
+    for (int i = 0; i < candidate_count; i++)
     {
-        if(c[i].votes>a)
+        if (candidates[i].votes > a)
         {
-            a=c[i].votes;
+            a = candidates[i].votes;
         }
     }
-    for (int i = 0; i < num_p; i++){
-        if(c[i].votes==a)
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (candidates[i].votes == a)
         {
-            printf("%s\n",c[i].name);
+            printf("%s\n", candidates[i].name);
         }
     }
-    
+    return;
 }
